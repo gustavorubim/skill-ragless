@@ -258,7 +258,11 @@ def test_skill_folder_is_self_contained():
 def test_harness_is_agents_and_skills_only():
     for harness in (ROOT / ".github", ROOT / ".cursor"):
         names = sorted(p.name for p in harness.iterdir() if not p.name.startswith("."))
-        assert names == ["agents", "skills"], f"{harness} had {names}"
+        # GitHub Actions is repository automation, not part of the two-folder harness.
+        expected = ["agents", "skills", "workflows"] if harness.name == ".github" else ["agents", "skills"]
+        assert names == expected, f"{harness} had {names}"
+        if harness.name == ".github":
+            assert (harness / "workflows").is_dir()
         agents = sorted(p.name for p in (harness / "agents").glob("*.md"))
         assert agents == ["docs-builder.agent.md", "docs-chat.agent.md"]
         skill = harness / "skills" / "ragless-kb"
