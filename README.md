@@ -1,6 +1,6 @@
 # Ragless Document Knowledge Base
 
-Chat with a small document set without embeddings. The harness is **two folders**: `agents/` and `skills/`.
+Chat with a small document set without embeddings, using the existing document conversion, local index and retrieval workflow. Example documents and evaluation material are included for reproducible testing. The harness is **two folders**: `agents/` and `skills/`.
 
 ```text
 .github/                         Copilot / VS Code
@@ -13,7 +13,7 @@ Chat with a small document set without embeddings. The harness is **two folders*
   skills/ragless-kb/
 ```
 
-## Workflow
+## Quick start
 
 1. Drop files into `input/`.
 2. `./setup.ps1` or `./setup.sh` (uses **uv** for `.venv` and packages).
@@ -81,7 +81,6 @@ Answers should include markdown links to `knowledge/docs/` and the original `inp
 ```bash
 uv venv
 uv pip install -r .github/skills/ragless-kb/requirements.txt
-uv run python .github/skills/ragless-kb/scripts/kb.py python
 uv run python .github/skills/ragless-kb/scripts/kb.py ingest
 uv run python .github/skills/ragless-kb/scripts/kb.py search "MEASURE function exemption" --limit 12
 ```
@@ -104,3 +103,7 @@ uv run python .github/skills/ragless-kb/scripts/kb.py eval --k 5
 ```
 
 Recipes: [cookbook.md](.github/skills/ragless-kb/cookbook.md). Design / BM25 / FTS5: [technical-background.md](.github/skills/ragless-kb/technical-background.md).
+
+## Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the offline test suite and [SECURITY.md](SECURITY.md) for handling private documents. The project does not currently declare a repository-wide software license; verify redistribution rights before reuse.
